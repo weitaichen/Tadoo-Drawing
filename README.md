@@ -11,7 +11,7 @@ A web app for young children. A child draws anything, the drawing turns into a c
 ## Features
 
 - **Draw freely.** Nine pen colours, a paint bucket for the child's own drawing, undo and a demo. The drawing can be saved as a PNG.
-- **Magic transform.** The doodle is matched to one of 35 characters by a built-in shape matcher (inside Claude it can also ask Claude to look at the drawing). The child can also skip the transform and let their own drawing act in the show.
+- **Magic transform.** The doodle is matched to one of 35 characters by a built-in shape matcher (with your own OpenAI API key, it can also ask AI to look at the drawing). The child can also skip the transform and let their own drawing act in the show.
 - **Colour in.** Crayons, patterns (rainbow, dots, stripes, sparkles), a brush and an eraser. The light-and-shade of the original artwork is kept under the child's colour. The coloured character can be saved as a PNG.
 - **20-second shows.** Eight topics: traffic, hand-washing, teeth, strangers, internet, eyes (3010), body safety and water safety. Each has narration, subtitles and generated music, and can be downloaded as a video.
 - **Names that fit the drawing.** Round doodles get soft names (Mochi, Bolita), spiky ones get crisp names (Sparky, Estrellita), and the colours the child used become names too (Berry Bunny). A dice button suggests another; a name the child types is never overwritten.
@@ -31,7 +31,24 @@ There is no build step and nothing to install. Fonts load from Google Fonts when
 
 The app starts in English. If the browser is set to Japanese, Korean, Vietnamese, Indonesian, Thai or Spanish, it starts in that language instead. Children can switch languages at any time from the globe menu or in Settings, and the app remembers the choice.
 
-When the page runs as a Claude artifact, three extras switch on: Claude can read the drawing, narration can use Claude's voice, and downloads save directly. Anywhere else the app uses its own shape matcher and the device's text-to-speech, and saving opens a preview you can long-press or right-click to keep.
+**AI (optional).** Open Settings and paste your own OpenAI API key under **OpenAI API key**. When you tap **Magic!**, the app sends the doodle to OpenAI (model `gpt-6-luna`), which picks the closest character and suggests a compliment and a name in the current language. Things to know:
+
+- The key is saved only in that browser on that device, and it is sent only to `api.openai.com`. Clear the box to delete it.
+- The doodle image goes to OpenAI, and the requests are billed to your OpenAI account. The app asks OpenAI not to store the request (`store: false`).
+- Without a key, or if OpenAI doesn't answer, the app uses its built-in shape matcher. A wrong key shows up as "Couldn't reach OpenAI": OpenAI's error reply can't be read by a web page, so the app can't tell a wrong key from a lost connection.
+- **AI looks at the drawing** in Settings turns the feature off without deleting the key.
+
+When the page runs as a Claude artifact, narration can use Claude's voice and downloads save directly. Anywhere else the app uses the device's text-to-speech, and saving opens a preview you can long-press or right-click to keep.
+
+## Reddit version
+
+[`reddit/`](reddit/) packages the same `index.html` as a Reddit app (Devvit) for private testing in a small test community. It is not submitted for review or listed in Reddit's App Directory. On Reddit:
+
+- **There is no AI.** Reddit apps may only use OpenAI or Google Gemini, through an approved server, and may not ask redditors for passwords or other credentials, so the key field is hidden and the built-in shape matcher picks the character.
+- **Fonts are bundled.** Pages on Reddit can't load anything from other websites, so the build bundles the fonts instead of using Google Fonts.
+- **The audience must be 13 or older.** Reddit doesn't allow apps aimed at younger children, so the audience for a public version still has to be decided.
+
+See [`reddit/README.md`](reddit/README.md) for building, testing and uploading.
 
 ## Media
 
@@ -64,7 +81,8 @@ A sample show exported by the app: [`media/sample-show.mp4`](media/sample-show.m
 | `index.html` | The whole app: HTML, CSS and JavaScript, with the character data and translations embedded |
 | `media/` | Screenshots, GIF, sample video and social preview |
 | `tools/` | Scripts that turn Kenney's vector art into character data, and the media generator |
-| `tests/` | Playwright checks for the main flows |
+| `tests/` | Playwright checks for the main flows, the OpenAI key feature and the Reddit build |
+| `reddit/` | The Reddit (Devvit) version: config, build script, launch screen and a small server that creates posts |
 
 ## How the characters are made
 
@@ -89,6 +107,8 @@ python3 tests/features.py       # free drawing, paint bucket, downloads, languag
 python3 tests/names.py          # name ideas for round, spiky and coloured drawings
 python3 tests/rank.py           # shape matcher on sample doodles
 python3 tests/recording.py      # records a full show and checks the download button
+python3 tests/ai.py             # OpenAI key feature, with OpenAI faked (no real requests)
+python3 tests/reddit.py         # the Reddit build under a strict security policy (build reddit/ first)
 python3 tools/make_media.py     # regenerates everything in media/ (needs ffmpeg)
 ```
 
@@ -129,6 +149,6 @@ Set `CHROME_PATH` to use an installed Chrome instead of Playwright's Chromium. S
 
 - **App code and original artwork** (animal bodies, scenes, props, music): Apache License 2.0, see [`LICENSE`](LICENSE).
 - **Characters:** [Kenney](https://kenney.nl) "Animal Pack Redux" and "Toon Characters 1", released under CC0 1.0. Credit is not required, but thank you, Kenney.
-- **Fonts** (loaded from Google Fonts, not included here): Huninn, Nunito, Jua and Mali (SIL Open Font License 1.1); Kosugi Maru (Apache License 2.0).
+- **Fonts** (loaded from Google Fonts on the web; the Reddit build bundles them from Fontsource): Huninn, Nunito, Jua and Mali (SIL Open Font License 1.1); Kosugi Maru (Apache License 2.0).
 - **Translations:** the app's text was first written in Traditional Chinese, which is also the key for every string in `index.html`. The other languages, English included, were drafted with AI. Native-speaker review is welcome.
 - A child's own drawing belongs to the child who drew it.

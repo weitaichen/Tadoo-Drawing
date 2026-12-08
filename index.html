@@ -150,6 +150,8 @@ dialog::backdrop{background:rgba(48,40,26,.42)}
 .sel{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:8px 14px;border-radius:16px;background:var(--soft);font-size:17px}
 .sel small{display:block;font-size:13px;color:var(--muted)}
 .sel select{flex:none;height:42px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--paper);font-size:16px}
+.key{flex-wrap:wrap}
+.key input{flex:1 1 12em;max-width:100%;height:42px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--paper);font-size:15px;-webkit-user-select:text;user-select:text}
 #warm{position:fixed;inset:0;z-index:40;pointer-events:none;background:#ff9a3c;mix-blend-mode:multiply;opacity:0;transition:opacity 1.5s}
 #toast{position:fixed;left:50%;bottom:18px;z-index:41;transform:translateX(-50%);max-width:calc(100% - 32px);padding:10px 18px;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 8px 24px var(--shadow);font-size:16px;text-align:center}
 .prev{display:grid;justify-items:center;gap:10px}
@@ -299,7 +301,8 @@ dialog::backdrop{background:rgba(48,40,26,.42)}
   <label class="sw"><span><span data-i="3010 休息提醒">30-10 break reminder</span><small data-i="用眼 30 分鐘，提醒休息 10 分鐘">After 30 minutes, a reminder to rest 10</small></span><input type="checkbox" id="optRest"></label>
   <label class="sw"><span><span data-i="旁白語音">Narration</span><small id="voiceNote"></small></span><input type="checkbox" id="optVoice"></label>
   <label class="sw"><span data-i="音樂和音效">Music and sounds</span><input type="checkbox" id="optMusic"></label>
-  <label class="sw" id="aiRow" hidden><span><span data-i="AI 看畫">AI looks at the drawing</span><small data-i="請 Claude 看塗鴉、挑最像的角色（會用到你的 Claude 用量）">Claude looks at the doodle and picks the closest character (uses your Claude usage)</small></span><input type="checkbox" id="optAI"></label>
+  <label class="sw" id="aiRow" hidden><span><span data-i="AI 看畫">AI looks at the drawing</span><small data-i="用你自己的 OpenAI API 金鑰請 AI 看塗鴉、挑最像的角色。塗鴉會傳給 OpenAI，費用算在你的帳號。">Uses your own OpenAI API key to have AI look at the doodle and pick the closest character. The doodle is sent to OpenAI and billed to your account.</small></span><input type="checkbox" id="optAI"></label>
+  <label class="sel key" id="aiKeyRow" hidden><span><span data-i="OpenAI API 金鑰">OpenAI API key</span><small id="aiKeyNote"></small></span><input id="aiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-..."></label>
   <label class="sw"><span><span data-i="塗完自動播放">Auto-play when colored</span><small data-i="全部塗好就倒數 3 秒開始動畫">When everything is colored, the show starts after 3 seconds</small></span><input type="checkbox" id="optAuto"></label>
   <button class="soft" type="button" id="licBtn"><span data-i="角色授權說明">Character license</span></button>
  </div>
@@ -326,6 +329,8 @@ dialog::backdrop{background:rgba(48,40,26,.42)}
 {
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* where the page runs: 'reddit' (set by reddit/scripts/build.mjs) has no outside requests, so no AI and no web fonts */
+const HOST=document.documentElement.dataset.host||'web';
 const TAU=Math.PI*2,PI=Math.PI;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const eio=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2,eout=t=>1-(1-t)**3;
@@ -546,7 +551,13 @@ const I18N=`我的形狀|My Shape|わたしのかたち|나의 모양|Hình củ
 旁白語音|Narration|ナレーション|내레이션|Lời đọc|Narasi|เสียงพากย์|Narración
 音樂和音效|Music and sounds|音楽と効果音|음악과 효과음|Nhạc và âm thanh|Musik dan suara|เพลงและเสียงประกอบ|Música y sonidos
 AI 看畫|AI looks at the drawing|AI が絵を見る|AI가 그림 보기|AI xem tranh|AI melihat gambar|AI ดูภาพ|La IA mira el dibujo
-請 Claude 看塗鴉、挑最像的角色（會用到你的 Claude 用量）|Claude looks at the doodle and picks the closest character (uses your Claude usage)|Claude がらくがきを見て近いキャラをえらびます（Claude の使用量を使います）|Claude가 낙서를 보고 비슷한 캐릭터를 골라요(Claude 사용량을 써요)|Claude xem tranh và chọn nhân vật giống nhất (dùng hạn mức Claude của bạn)|Claude melihat coretan dan memilih tokoh termirip (memakai kuota Claude)|Claude ดูภาพวาดแล้วเลือกตัวละครที่ใกล้ที่สุด (ใช้โควตา Claude ของคุณ)|Claude mira el garabato y elige el personaje más parecido (usa tu cuota de Claude)
+用你自己的 OpenAI API 金鑰請 AI 看塗鴉、挑最像的角色。塗鴉會傳給 OpenAI，費用算在你的帳號。|Uses your own OpenAI API key to have AI look at the doodle and pick the closest character. The doodle is sent to OpenAI and billed to your account.|自分の OpenAI API キーで、AI がらくがきを見ていちばん近いキャラクターを選びます。らくがきは OpenAI に送られ、料金はあなたのアカウントにかかります。|내 OpenAI API 키로 AI가 낙서를 보고 가장 비슷한 캐릭터를 골라요. 낙서는 OpenAI로 전송되고 요금은 내 계정에 청구돼요.|Dùng khóa API OpenAI của bạn để AI xem hình vẽ và chọn nhân vật giống nhất. Hình vẽ được gửi tới OpenAI và tính phí vào tài khoản của bạn.|Memakai kunci API OpenAI milikmu agar AI melihat coretan dan memilih karakter yang paling mirip. Coretan dikirim ke OpenAI dan biayanya ditagihkan ke akunmu.|ใช้คีย์ API ของ OpenAI ของคุณเอง ให้ AI ดูภาพวาดและเลือกตัวละครที่ใกล้เคียงที่สุด ภาพวาดจะถูกส่งไปที่ OpenAI และคิดค่าใช้จ่ายกับบัญชีของคุณ|Usa tu propia clave API de OpenAI para que la IA mire el dibujo y elija el personaje más parecido. El dibujo se envía a OpenAI y se cobra a tu cuenta.
+OpenAI API 金鑰|OpenAI API key|OpenAI API キー|OpenAI API 키|Khóa API OpenAI|Kunci API OpenAI|คีย์ API ของ OpenAI|Clave API de OpenAI
+金鑰只存在這台裝置的瀏覽器裡，清空就會刪除。|Your key stays in this browser on this device. Clear the box to delete it.|キーはこの端末のブラウザにだけ保存されます。空にすると削除されます。|키는 이 기기의 브라우저에만 저장돼요. 칸을 비우면 삭제돼요.|Khóa chỉ được lưu trong trình duyệt trên thiết bị này. Xóa trống ô để xóa khóa.|Kunci hanya disimpan di browser perangkat ini. Kosongkan kotak untuk menghapusnya.|คีย์จะเก็บไว้ในเบราว์เซอร์ของอุปกรณ์นี้เท่านั้น ล้างช่องเพื่อลบคีย์|La clave solo se guarda en el navegador de este dispositivo. Vacía el campo para borrarla.
+沒有金鑰時，用內建的形狀比對挑角色。|Without a key, the app picks a character with its own shape matcher.|キーがないときは、アプリの形あわせでキャラクターを選びます。|키가 없으면 앱의 모양 비교로 캐릭터를 골라요.|Khi không có khóa, ứng dụng tự so hình dạng để chọn nhân vật.|Tanpa kunci, aplikasi memilih karakter dengan pencocok bentuk bawaan.|ถ้าไม่มีคีย์ แอปจะเลือกตัวละครด้วยการเทียบรูปทรงในตัวเอง|Sin clave, la app elige el personaje con su propio comparador de formas.
+OpenAI 不接受這個金鑰，請檢查後再貼一次。|OpenAI didn't accept this key. Check it and paste it again.|OpenAI がこのキーを受け付けませんでした。確認してもう一度貼り付けてください。|OpenAI가 이 키를 받지 않았어요. 확인하고 다시 붙여 넣어 주세요.|OpenAI không chấp nhận khóa này. Hãy kiểm tra rồi dán lại.|OpenAI tidak menerima kunci ini. Periksa lalu tempel lagi.|OpenAI ไม่รับคีย์นี้ ตรวจสอบแล้ววางใหม่อีกครั้ง|OpenAI no aceptó esta clave. Revísala y pégala de nuevo.
+連不上 OpenAI，請確認金鑰和網路。這次先用內建的比對。|Couldn't reach OpenAI. Check the key and your connection; the built-in matcher picked this time.|OpenAI につながりませんでした。キーと通信を確認してください。今回はアプリの形あわせで選びました。|OpenAI에 연결되지 않았어요. 키와 인터넷 연결을 확인해 주세요. 이번에는 앱의 모양 비교로 골랐어요.|Không kết nối được OpenAI. Hãy kiểm tra khóa và kết nối mạng; lần này ứng dụng tự so hình dạng.|Tidak bisa terhubung ke OpenAI. Periksa kunci dan koneksi; kali ini pakai pencocok bentuk bawaan.|เชื่อมต่อ OpenAI ไม่ได้ ตรวจสอบคีย์และอินเทอร์เน็ต ครั้งนี้จึงใช้การเทียบรูปทรงในแอปแทน|No se pudo conectar con OpenAI. Revisa la clave y la conexión; esta vez eligió el comparador de formas.
+OpenAI 用量已達上限，這次先用內建的比對。|OpenAI usage limit reached, so the built-in matcher picked this time.|OpenAI の利用上限に達したので、今回はアプリの形あわせで選びました。|OpenAI 사용 한도에 도달해 이번에는 앱의 모양 비교로 골랐어요.|Đã hết hạn mức dùng OpenAI, lần này ứng dụng tự so hình dạng.|Batas pemakaian OpenAI tercapai, jadi kali ini pakai pencocok bentuk bawaan.|ใช้ OpenAI ครบโควตาแล้ว ครั้งนี้จึงใช้การเทียบรูปทรงในแอปแทน|Se alcanzó el límite de uso de OpenAI; esta vez eligió el comparador de formas.
 塗完自動播放|Auto-play when colored|ぬり終わったら自動再生|다 칠하면 자동 재생|Tô xong tự phát|Putar otomatis|ระบายเสร็จเล่นอัตโนมัติ|Reproducir al terminar
 全部塗好就倒數 3 秒開始動畫|When everything is colored, the show starts after 3 seconds|ぜんぶぬれたら3秒後にアニメ開始|다 칠하면 3초 뒤 애니메이션 시작|Tô xong hết sẽ đếm 3 giây rồi bắt đầu phim|Setelah semua diwarnai, animasi mulai dalam 3 detik|ระบายครบแล้ว นับถอยหลัง 3 วินาทีเริ่มแอนิเมชัน|Cuando todo esté pintado, la animación empieza en 3 segundos
 角色授權說明|Character license|キャラクターのライセンス|캐릭터 라이선스|Giấy phép nhân vật|Lisensi tokoh|สัญญาอนุญาตตัวละคร|Licencia de los personajes
@@ -633,7 +644,7 @@ const JOIN=()=>/^(zh|ja)/.test(LANG)?'':' ';
 function guessLang(){const l=(navigator.language||'en').toLowerCase();for(const[c]of LANGS)if(c!=='zh-TW'&&c!=='en'&&l.startsWith(c.slice(0,2)))return c;return'en'}
 function loadTR(){TR={};const k=LANGS.findIndex(l=>l[0]===LANG);if(k<=0)return;for(const row of I18N.split('\n')){const f=row.split('|');if(f.length>k&&f[k])TR[f[0]]=f[k]}}
 function fontFor(){return`"${LF()[2]}",Nunito,Huninn,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif`}
-const FL={Huninn:1};function loadFont(f){if(FL[f])return;FL[f]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l)}
+const FL={Huninn:1};function loadFont(f){if(FL[f]||HOST==='reddit')return;FL[f]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l)}
 LANG=LANGS.some(l=>l[0]===SET.lang)?SET.lang:guessLang();loadTR();FONT=fontFor();
 
 /* ---------- colour ---------- */
@@ -1028,11 +1039,18 @@ let UNL=false;
 function unlock(){if(UNL)return;UNL=true;ensureAudio();try{if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 document.addEventListener('pointerdown',unlock,true);
 
+/* ---------- AI: the user's own OpenAI API key, kept only in this browser (web version only) ---------- */
+const AIWEB=HOST!=='reddit',OAI_URL='https://api.openai.com/v1/responses',OAI_MODEL='gpt-6-luna';
+let OKEY=AIWEB?store.get('okey',''):'',OKBAD=false;
+function keyNote(){$('#aiKeyNote').textContent=OKBAD?tr('OpenAI 不接受這個金鑰，請檢查後再貼一次。'):OKEY?tr('金鑰只存在這台裝置的瀏覽器裡，清空就會刪除。'):tr('沒有金鑰時，用內建的形狀比對挑角色。')}
+if(AIWEB){$('#aiRow').hidden=$('#aiKeyRow').hidden=false;$('#aiKey').value=OKEY;
+ $('#aiKey').onchange=e=>{OKEY=e.target.value.trim();e.target.value=OKEY;OKBAD=false;if(OKEY)store.set('okey',OKEY);else try{localStorage.removeItem('dbs.okey')}catch(x){}keyNote()}}
+function aiFail(e){if(!e||e.name==='AbortError')return;if(e.status===401||e.status===403){OKBAD=true;keyNote();toast(tr('OpenAI 不接受這個金鑰，請檢查後再貼一次。'))}else toast(e.status===429?tr('OpenAI 用量已達上限，這次先用內建的比對。'):tr('連不上 OpenAI，請確認金鑰和網路。這次先用內建的比對。'))}
+
 /* ---------- capabilities from the Claude viewer (all optional) ---------- */
-let SAMPLE=null,AIOK=false,DL=null,LAST=null;
+let DL=null,LAST=null;
 const CL=window.claude;
 if(CL&&typeof CL.use==='function'){
- CL.use('sample').then(s=>{SAMPLE=s;if(s&&s.limits)s.limits().then(l=>{AIOK=!!(l&&l.images);$('#aiRow').hidden=!AIOK}).catch(()=>{})}).catch(()=>{});
  CL.use('downloads').then(d=>{DL=d;showDl()}).catch(()=>{});
  CL.use('tts').then(t=>{TTSC=t;voiceNote()}).catch(()=>{});
 }
@@ -1128,14 +1146,19 @@ $('#demoD').onclick=demo;
 const BLOB_T=.95;
 const AIMAP=Object.assign(Object.fromEntries(Object.keys(KN).map(k=>[k,k])),{cat:'dog',kitten:'dog',puppy:'dog',wolf:'dog',fox:'dog',bunny:'rabbit',bird:'chick',person:'kid',human:'kid',child:'kid',dinosaur:'crocodile',dino:'crocodile',fish:'whale',deer:'moose',sheep:'goat',blob:'blob'});
 const clean=(s,n)=>typeof s==='string'?s.replace(/[\r\n]+/g,' ').trim().slice(0,n):'';
-function u2b(u){const s=atob(u.split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:'image/png'})}
 function aiAsk(signal){const g=document.createElement('canvas');g.width=g.height=384;const x=g.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,384,384);const m=fitMap(192,192,320);drawStrokes(x,STK,'#111111',m.map,m.k*1.15);
  const LN=LF()[4],prompt=`A child drew this doodle with a finger in a kids' drawing app (black lines on white). Look at what they drew and pick the closest character id from this list; the app turns the doodle into that cute character:\n${Object.keys(KN).map(k=>k+' ('+KN[k][2]+')').join('; ')}; blob (nothing fits, e.g. a house, car, flower or fruit: keep the child's own shape).\nReply with only one JSON object and no other text: {"pick":"id","what":"what they drew, 1 to 4 words in ${LN}","line":"one short delighted compliment for the child that mentions a detail you noticed, in ${LN}, under 14 words","name":"a short, original, cute name for this character in ${LN}: 2 or 3 syllables, a doubled syllable or a diminutive is good; soft rounded sounds (o, u, m, l) if the drawing looks round, crisp sounds (i, k, t) if it looks spiky; not a real person's name and not any famous character's name"}`;
- return SAMPLE.json(prompt,{images:[u2b(g.toDataURL('image/png'))],modelTier:'quick',signal})}
+ const str={type:'string'},schema={type:'object',additionalProperties:false,required:['pick','what','line','name'],properties:{pick:{type:'string',enum:[...Object.keys(KN),'blob']},what:str,line:str,name:str}};
+ return fetch(OAI_URL,{method:'POST',signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+OKEY},body:JSON.stringify({model:OAI_MODEL,store:false,reasoning:{effort:'none'},max_output_tokens:300,
+  input:[{role:'user',content:[{type:'input_text',text:prompt},{type:'input_image',image_url:g.toDataURL('image/png'),detail:'low'}]}],
+  text:{format:{type:'json_schema',name:'doodle_pick',strict:true,schema}}})})
+  .then(async r=>{if(!r.ok){const e=new Error('OpenAI '+r.status);e.status=r.status;throw e}const j=await r.json();let t=j.output_text;
+   if(typeof t!=='string')for(const o of j.output||[])if(o.type==='message')for(const c of o.content||[])if(c.type==='output_text'&&typeof t!=='string')t=c.text;
+   return JSON.parse(t)})}
 function doodlePts(){const o=[];for(const s of STK){if(s.p.length===1){o.push(toP(s.p[0]));continue}for(let i=1;i<s.p.length;i++){const a=toP(s.p[i-1]),b=toP(s.p[i]),n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4));for(let k=0;k<n;k++)o.push([lerp(a[0],b[0],k/n),lerp(a[1],b[1],k/n)])}}return o}
 function startMagic(){if(state!=='draw')return;const b=$('#magicBtn');if(!STK.length||DEMO){say(tr('先在紙上畫一點東西喔！'));b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}
  const pts=doodlePts(),N=480,my={t0:now(),R:rankLocal(),src:Array.from({length:N},(_,i)=>pts[Math.floor(i*pts.length/N)]||[W/2,H/2]),pick:null};MG=my;setStep('magic');sfx.sparkle();say(tr('魔法變身中……'));
- if(SAMPLE&&AIOK&&SET.ai){my.ctl=new AbortController();try{aiAsk(my.ctl.signal).then(r=>{if(MG===my)choose(r)},e=>{if(e&&/not_granted|sampling_disabled|images_unavailable|capability|not_declared/.test(e.code||''))AIOK=false;if(MG===my)choose(null)})}catch(e){choose(null)}my.sk=setTimeout(()=>{if(MG===my&&!my.pick)$('#skipBtn').hidden=false},3500)}
+ if(AIWEB&&OKEY&&!OKBAD&&SET.ai){my.ctl=new AbortController();try{aiAsk(my.ctl.signal).then(r=>{if(MG===my)choose(r)},e=>{if(MG===my){aiFail(e);choose(null)}})}catch(e){choose(null)}my.sk=setTimeout(()=>{if(MG===my&&!my.pick)$('#skipBtn').hidden=false},3500)}
  else setTimeout(()=>{if(MG===my)choose(null)},RM?50:650)}
 $('#magicBtn').onclick=startMagic;
 $('#skipBtn').onclick=()=>{if(MG&&!MG.pick){try{MG.ctl&&MG.ctl.abort()}catch(e){}choose(null)}};
@@ -1318,7 +1341,7 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT')
 
 function applyI18n(){$$('[data-i]').forEach(el=>{if(!el.dataset.i)el.dataset.i=el.textContent.trim();el.textContent=tr(el.dataset.i)});$$('[data-ia]').forEach(el=>el.setAttribute('aria-label',tr(el.dataset.ia)));document.title=tr('塗鴉變身秀')}
 function setLang(code,boot){const oldNick=CH&&CH.nick;LANG=code;SET.lang=code;saveSet();loadTR();loadFont(LF()[2]);FONT=fontFor();document.documentElement.style.setProperty('--font',FONT);document.documentElement.lang=code==='zh-TW'?'zh-Hant-TW':code;
- applyI18n();TOPICS=mkTopics();renderTopics();buildCrayons();buildPens();pickVoice();$$('#langSel,#langSel2').forEach(x=>x.value=code);
+ applyI18n();TOPICS=mkTopics();renderTopics();buildCrayons();buildPens();pickVoice();keyNote();$$('#langSel,#langSel2').forEach(x=>x.value=code);
  if(CH&&NAMEAUTO&&!boot)freshNames(CH.id);
  if(document.fonts&&document.fonts.load)document.fonts.load(`24px "${LF()[2]}"`,tr('塗鴉變身秀')+tr('畫畫')+tr('變身！')).then(()=>{dirty=true}).catch(()=>{});
  if(boot)return;$('#boxTitle').textContent=state==='color'?tr('蠟筆盒'):tr('畫畫工具');$('#backT').textContent=CH&&CH.id==='pic'?tr('回去畫畫'):tr('回去塗色');

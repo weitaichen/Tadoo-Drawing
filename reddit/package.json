@@ -1,0 +1,27 @@
+{
+  "private": true,
+  "name": "tadoo-drawing-reddit",
+  "version": "0.1.0",
+  "description": "Doodle Magic Show as a Reddit (Devvit) app: the same index.html, with AI off and fonts bundled",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "login": "devvit login",
+    "playtest": "devvit playtest",
+    "upload": "devvit upload"
+  },
+  "devDependencies": {
+    "@devvit/web": "0.15.7",
+    "@fontsource/huninn": "5.3.2",
+    "@fontsource/jua": "5.3.1",
+    "@fontsource/kosugi-maru": "5.3.1",
+    "@fontsource/mali": "5.3.1",
+    "@fontsource/nunito": "5.3.1",
+    "devvit": "0.15.7",
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
