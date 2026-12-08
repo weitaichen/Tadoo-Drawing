@@ -1,12 +1,10 @@
-# Tadoo Drawing · 塗鴉變身秀
+# Tadoo Drawing · Doodle Magic Show
 
 <p align="center">
   <img src="media/demo.gif" width="640" alt="A doodle of a bunny turns into a cute character, gets coloured in, then stars in a 20-second traffic-safety show">
 </p>
 
 A web app for young children. A child draws anything, the drawing turns into a cute character, the child colours it in, and the character then stars in a 20-second animated safety lesson. The whole app is one HTML file that runs in the browser.
-
-小朋友隨手畫一個東西，它會變成可愛的角色；塗好顏色後，角色會演出 20 秒的兒童安全宣導動畫。整個 App 就是一個 HTML 檔，用瀏覽器打開就能玩。
 
 ![The four steps: draw, transform, colour, watch](media/flow.png)
 
@@ -16,8 +14,8 @@ A web app for young children. A child draws anything, the drawing turns into a c
 - **Magic transform.** The doodle is matched to one of 35 characters by a built-in shape matcher (inside Claude it can also ask Claude to look at the drawing). The child can also skip the transform and let their own drawing act in the show.
 - **Colour in.** Crayons, patterns (rainbow, dots, stripes, sparkles), a brush and an eraser. The light-and-shade of the original artwork is kept under the child's colour. The coloured character can be saved as a PNG.
 - **20-second shows.** Eight topics: traffic, hand-washing, teeth, strangers, internet, eyes (3010), body safety and water safety. Each has narration, subtitles and generated music, and can be downloaded as a video.
-- **Names that fit the drawing.** Round doodles get soft names (嘟嘟, Bolita), spiky ones get crisp names (星星兔, Estrellita), and the colours the child used become names too (莓莓, Berry Bunny). A dice button suggests another; a name the child types is never overwritten.
-- **Eight languages.** 繁體中文, English, 日本語, 한국어, Tiếng Việt, Bahasa Indonesia, ภาษาไทย and Español, for the interface, subtitles and narration.
+- **Names that fit the drawing.** Round doodles get soft names (Mochi, Bolita), spiky ones get crisp names (Sparky, Estrellita), and the colours the child used become names too (Berry Bunny). A dice button suggests another; a name the child types is never overwritten.
+- **Eight languages.** English, Traditional Chinese, Japanese, Korean, Vietnamese, Indonesian, Thai and Spanish, for the interface, subtitles and narration.
 - **Easy on the eyes.** Dark text on warm light paper, low-saturation colours, no flashing and no high-contrast stripes, a warmer evening mode, and a 30-10 break reminder.
 
 ## Run it
@@ -30,6 +28,8 @@ python3 -m http.server 8000
 ```
 
 There is no build step and nothing to install. Fonts load from Google Fonts when online.
+
+The app starts in English. If the browser is set to Japanese, Korean, Vietnamese, Indonesian, Thai or Spanish, it starts in that language instead. Children can switch languages at any time from the globe menu or in Settings, and the app remembers the choice.
 
 When the page runs as a Claude artifact, three extras switch on: Claude can read the drawing, narration can use Claude's voice, and downloads save directly. Anywhere else the app uses its own shape matcher and the device's text-to-speech, and saving opens a preview you can long-press or right-click to keep.
 
@@ -92,7 +92,7 @@ python3 tests/recording.py      # records a full show and checks the download bu
 python3 tools/make_media.py     # regenerates everything in media/ (needs ffmpeg)
 ```
 
-Set `CHROME_PATH` to use an installed Chrome instead of Playwright's Chromium. Screenshots go to `tests/shots/`. For media that match the live app, put the app's fonts in `tools/fonts/` (see the note at the top of `tools/make_media.py`).
+Set `CHROME_PATH` to use an installed Chrome instead of Playwright's Chromium. Screenshots go to `tests/shots/`. `tools/make_media.py` loads the app's fonts from Google Fonts, or from `tools/fonts/` if you put them there for offline, repeatable builds (see the note at the top of the script).
 
 ## Design notes
 
@@ -130,5 +130,5 @@ Set `CHROME_PATH` to use an installed Chrome instead of Playwright's Chromium. S
 - **App code and original artwork** (animal bodies, scenes, props, music): Apache License 2.0, see [`LICENSE`](LICENSE).
 - **Characters:** [Kenney](https://kenney.nl) "Animal Pack Redux" and "Toon Characters 1", released under CC0 1.0. Credit is not required, but thank you, Kenney.
 - **Fonts** (loaded from Google Fonts, not included here): Huninn, Nunito, Jua and Mali (SIL Open Font License 1.1); Kosugi Maru (Apache License 2.0).
-- **Translations** other than Traditional Chinese were drafted with AI. Native-speaker review is welcome.
+- **Translations:** the app's text was first written in Traditional Chinese, which is also the key for every string in `index.html`. The other languages, English included, were drafted with AI. Native-speaker review is welcome.
 - A child's own drawing belongs to the child who drew it.

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>塗鴉變身秀</title>
+<title>Doodle Magic Show</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" id="gf0">
@@ -211,115 +211,115 @@ dialog::backdrop{background:rgba(48,40,26,.42)}
 <body>
 <div id="app">
 <header class="top">
- <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f2c45a"/><path d="M13 35l3-9 14-14 6 6-14 14z" fill="#e8916b"/><path d="M13 35l3-9 6 6z" fill="#fbe3cc"/><path d="M13 35l1.6-4.8 3.2 3.2z" fill="#2f2b27"/><path d="M36 7l1.5 3.6 3.6 1.5-3.6 1.5L36 17.2l-1.5-3.6-3.6-1.5 3.6-1.5z" fill="#fffdf8"/></svg><h1 data-i>塗鴉變身秀</h1></div>
- <ol class="steps" id="steps" data-ia="步驟" aria-label="步驟">
-  <li data-s="draw"><i>1</i><span data-i>畫畫</span></li><li data-s="magic"><i>2</i><span data-i>變身</span></li><li data-s="color"><i>3</i><span data-i>填色</span></li><li data-s="play"><i>4</i><span data-i>動畫</span></li>
+ <div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f2c45a"/><path d="M13 35l3-9 14-14 6 6-14 14z" fill="#e8916b"/><path d="M13 35l3-9 6 6z" fill="#fbe3cc"/><path d="M13 35l1.6-4.8 3.2 3.2z" fill="#2f2b27"/><path d="M36 7l1.5 3.6 3.6 1.5-3.6 1.5L36 17.2l-1.5-3.6-3.6-1.5 3.6-1.5z" fill="#fffdf8"/></svg><h1 data-i="塗鴉變身秀">Doodle Magic Show</h1></div>
+ <ol class="steps" id="steps" data-ia="步驟" aria-label="Steps">
+  <li data-s="draw"><i>1</i><span data-i="畫畫">Draw</span></li><li data-s="magic"><i>2</i><span data-i="變身">Magic</span></li><li data-s="color"><i>3</i><span data-i="填色">Color</span></li><li data-s="play"><i>4</i><span data-i="動畫">Show</span></li>
  </ol>
  <div class="hdr">
-  <button class="chip" type="button" id="topicBtn"><svg class="ti" id="topicIc" viewBox="0 0 48 48" aria-hidden="true"></svg><span><small data-i>宣導主題</small> <span id="topicName"></span></span></button>
-  <label class="lang"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><select id="langSel" data-ia="語言" aria-label="語言"></select></label>
-  <button class="ib" type="button" id="setBtn" data-ia="設定" aria-label="設定"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+  <button class="chip" type="button" id="topicBtn"><svg class="ti" id="topicIc" viewBox="0 0 48 48" aria-hidden="true"></svg><span><small data-i="宣導主題">Topic</small> <span id="topicName"></span></span></button>
+  <label class="lang"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><select id="langSel" data-ia="語言" aria-label="Language"></select></label>
+  <button class="ib" type="button" id="setBtn" data-ia="設定" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
  </div>
 </header>
 
 <main class="desk" id="desk">
- <section class="paper" data-ia="畫畫本" aria-label="畫畫本">
+ <section class="paper" data-ia="畫畫本" aria-label="Sketchbook">
   <div class="rings" aria-hidden="true"></div>
   <p class="say" id="say" aria-live="polite"></p>
   <div class="cvwrap" id="cvwrap">
-   <canvas id="cv" data-ia="畫畫紙" aria-label="畫畫紙"></canvas>
-   <div class="hint" id="hint"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M14 7l3.5 3.5"/></svg><span data-i>用手指在這裡畫畫</span></div>
-   <button class="soft skip" type="button" id="skipBtn" hidden><span data-i>直接變身</span></button>
+   <canvas id="cv" data-ia="畫畫紙" aria-label="Drawing paper"></canvas>
+   <div class="hint" id="hint"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z"/><path d="M14 7l3.5 3.5"/></svg><span data-i="用手指在這裡畫畫">Draw here with your finger</span></div>
+   <button class="soft skip" type="button" id="skipBtn" hidden><span data-i="直接變身">Transform now</span></button>
   </div>
   <div class="namebar" id="namebar" hidden>
-   <span class="orig"><canvas id="origCv" width="104" height="104" data-ia="原本的塗鴉" aria-label="原本的塗鴉"></canvas><span data-i>原畫</span></span>
-   <label for="nameIn" data-i>名字</label><input id="nameIn" maxlength="12" autocomplete="off" enterkeyhint="done"><button class="soft dice" type="button" id="diceBtn" data-ia="換個名字" aria-label="換個名字"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/></svg></button>
-   <button class="soft" type="button" id="swapBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg><span data-i>換角色</span></button>
+   <span class="orig"><canvas id="origCv" width="104" height="104" data-ia="原本的塗鴉" aria-label="Original doodle"></canvas><span data-i="原畫">Original</span></span>
+   <label for="nameIn" data-i="名字">Name</label><input id="nameIn" maxlength="12" autocomplete="off" enterkeyhint="done"><button class="soft dice" type="button" id="diceBtn" data-ia="換個名字" aria-label="Another name"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/></svg></button>
+   <button class="soft" type="button" id="swapBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg><span data-i="換角色">Change</span></button>
   </div>
   <div class="ov" id="doneOv" hidden>
    <div class="ovcard">
-    <p class="big" data-i>完成！</p>
+    <p class="big" data-i="完成！">Done!</p>
     <div class="ring"><svg viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" stroke="#efe8da"/><circle id="cdRing" cx="43" cy="43" r="36" stroke="#e0b24a" stroke-linecap="round"/></svg><b id="cd">3</b></div>
-    <p data-i>動畫馬上開始</p>
-    <div class="row"><button class="go" type="button" id="goNow"><span data-i>馬上看</span></button><button class="soft" type="button" id="moreColor"><span data-i>我還要塗</span></button></div>
+    <p data-i="動畫馬上開始">The show starts soon</p>
+    <div class="row"><button class="go" type="button" id="goNow"><span data-i="馬上看">Watch now</span></button><button class="soft" type="button" id="moreColor"><span data-i="我還要塗">Keep coloring</span></button></div>
    </div>
   </div>
  </section>
 
- <aside class="box" data-ia="工具" aria-label="工具">
+ <aside class="box" data-ia="工具" aria-label="Tools">
   <div class="boxhead" id="boxTitle"></div>
   <div class="tools" id="drawTools">
    <div class="row">
-    <button class="tb on" type="button" id="penS" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19C9 12 13 8 19 5"/></svg><span data-i>細筆</span></button>
-    <button class="tb" type="button" id="penL" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19C9 12 13 8 19 5" stroke-width="5"/></svg><span data-i>粗筆</span></button>
-    <button class="tb" type="button" id="bucketD" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 11L11 4.5l7 7L11.5 18z"/><path d="M4.5 11h13.5"/><path d="M20 14c.9 1.6 1.5 2.6 1.5 3.4a1.5 1.5 0 01-3 0c0-.8.6-1.8 1.5-3.4z"/></svg><span data-i>填色桶</span></button>
-    <button class="tb" type="button" id="undoD"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5"/><path d="M4 10h10a6 6 0 010 12h-3"/></svg><span data-i>復原</span></button>
-    <button class="tb" type="button" id="clearD"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearT" data-i>重畫</span></button>
+    <button class="tb on" type="button" id="penS" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19C9 12 13 8 19 5"/></svg><span data-i="細筆">Thin</span></button>
+    <button class="tb" type="button" id="penL" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19C9 12 13 8 19 5" stroke-width="5"/></svg><span data-i="粗筆">Thick</span></button>
+    <button class="tb" type="button" id="bucketD" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 11L11 4.5l7 7L11.5 18z"/><path d="M4.5 11h13.5"/><path d="M20 14c.9 1.6 1.5 2.6 1.5 3.4a1.5 1.5 0 01-3 0c0-.8.6-1.8 1.5-3.4z"/></svg><span data-i="填色桶">Fill</span></button>
+    <button class="tb" type="button" id="undoD"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5"/><path d="M4 10h10a6 6 0 010 12h-3"/></svg><span data-i="復原">Undo</span></button>
+    <button class="tb" type="button" id="clearD"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearT" data-i="重畫">Clear</span></button>
    </div>
-   <div class="pens" id="pens" role="radiogroup" data-ia="畫筆顏色" aria-label="畫筆顏色"></div>
+   <div class="pens" id="pens" role="radiogroup" data-ia="畫筆顏色" aria-label="Pen colors"></div>
    <div class="row3">
-    <button class="soft" type="button" id="demoD"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2 5.2 5.2 2-5.2 2L12 17.5l-2-5.3-5.2-2 5.2-2z"/></svg><span data-i>看示範</span></button>
-    <button class="soft" type="button" id="savePicD"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i>下載圖片</span></button>
-    <button class="soft" type="button" id="directBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span data-i>不變身直接演</span></button>
+    <button class="soft" type="button" id="demoD"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2 5.2 5.2 2-5.2 2L12 17.5l-2-5.3-5.2-2 5.2-2z"/></svg><span data-i="看示範">Demo</span></button>
+    <button class="soft" type="button" id="savePicD"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i="下載圖片">Save picture</span></button>
+    <button class="soft" type="button" id="directBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span data-i="不變身直接演">Play my drawing</span></button>
    </div>
-   <button class="magic" type="button" id="magicBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20L15 9"/><path d="M15 3v3M18.5 5.5l-2 2M21 9h-3M12 6l-1-1"/></svg><span data-i>變身！</span></button>
+   <button class="magic" type="button" id="magicBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20L15 9"/><path d="M15 3v3M18.5 5.5l-2 2M21 9h-3M12 6l-1-1"/></svg><span data-i="變身！">Magic!</span></button>
   </div>
   <div class="tools" id="colorTools" hidden>
    <div class="row">
-    <button class="tb on" type="button" data-m="fill" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 11L11 4.5l7 7L11.5 18z"/><path d="M4.5 11h13.5"/><path d="M20 14c.9 1.6 1.5 2.6 1.5 3.4a1.5 1.5 0 01-3 0c0-.8.6-1.8 1.5-3.4z"/></svg><span data-i>油漆桶</span></button>
-    <button class="tb" type="button" data-m="brush" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11c-2.5 1-3.5 4-3.5 9 4 0 7-1 9-3.5"/></svg><span data-i>畫筆</span></button>
-    <button class="tb" type="button" data-m="erase" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 16.5l9-9 6.5 6.5-5.5 5.5H7.5z"/><path d="M9 19.5h11"/></svg><span data-i>橡皮擦</span></button>
-    <button class="tb" type="button" id="undoC"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5"/><path d="M4 10h10a6 6 0 010 12h-3"/></svg><span data-i>復原</span></button>
+    <button class="tb on" type="button" data-m="fill" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4.5 11L11 4.5l7 7L11.5 18z"/><path d="M4.5 11h13.5"/><path d="M20 14c.9 1.6 1.5 2.6 1.5 3.4a1.5 1.5 0 01-3 0c0-.8.6-1.8 1.5-3.4z"/></svg><span data-i="油漆桶">Fill</span></button>
+    <button class="tb" type="button" data-m="brush" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11c-2.5 1-3.5 4-3.5 9 4 0 7-1 9-3.5"/></svg><span data-i="畫筆">Brush</span></button>
+    <button class="tb" type="button" data-m="erase" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 16.5l9-9 6.5 6.5-5.5 5.5H7.5z"/><path d="M9 19.5h11"/></svg><span data-i="橡皮擦">Eraser</span></button>
+    <button class="tb" type="button" id="undoC"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5"/><path d="M4 10h10a6 6 0 010 12h-3"/></svg><span data-i="復原">Undo</span></button>
    </div>
-   <div class="crayons" id="crayons" role="radiogroup" data-ia="蠟筆顏色" aria-label="蠟筆顏色"></div>
-   <div class="fxrow"><span data-i>花紋</span><div class="row" id="fx" role="radiogroup" data-ia="花紋" aria-label="花紋"></div>
-    <div class="sizes" id="sizes" hidden><button class="tb on" type="button" data-bw="12"><span data-i>細</span></button><button class="tb" type="button" data-bw="26"><span data-i>粗</span></button></div></div>
-   <div class="foot"><p class="prog" id="prog"></p><button class="soft" type="button" id="savePicC" data-ia="下載圖片" aria-label="下載圖片"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i>下載圖片</span></button><button class="go" type="button" id="doneBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i>完成！看動畫</span></button></div>
+   <div class="crayons" id="crayons" role="radiogroup" data-ia="蠟筆顏色" aria-label="Crayon colors"></div>
+   <div class="fxrow"><span data-i="花紋">Patterns</span><div class="row" id="fx" role="radiogroup" data-ia="花紋" aria-label="Patterns"></div>
+    <div class="sizes" id="sizes" hidden><button class="tb on" type="button" data-bw="12"><span data-i="細">Thin</span></button><button class="tb" type="button" data-bw="26"><span data-i="粗">Thick</span></button></div></div>
+   <div class="foot"><p class="prog" id="prog"></p><button class="soft" type="button" id="savePicC" data-ia="下載圖片" aria-label="Save picture"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i="下載圖片">Save picture</span></button><button class="go" type="button" id="doneBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="完成！看動畫">Done! Watch the show</span></button></div>
   </div>
  </aside>
 </main>
 
 <section class="theater" id="theater" hidden>
- <div class="stagebox" id="stagebox"><div class="screen" id="screen"><canvas id="stage" width="1280" height="720" data-ia="宣導動畫" aria-label="宣導動畫"></canvas>
-  <div class="endcard" id="endcard" hidden><p id="endTitle"></p><div class="row"><button class="go" type="button" id="againBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M18 2.5v4.2h-4.2"/></svg><span data-i>再看一次</span></button><button class="soft" type="button" id="dlBtn" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i>下載動畫</span></button></div><p class="note" id="dlNote"></p><p class="note" data-i>在下面換一個主題，同一個角色馬上演新的一集</p></div>
+ <div class="stagebox" id="stagebox"><div class="screen" id="screen"><canvas id="stage" width="1280" height="720" data-ia="宣導動畫" aria-label="Safety animation"></canvas>
+  <div class="endcard" id="endcard" hidden><p id="endTitle"></p><div class="row"><button class="go" type="button" id="againBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.7"/><path d="M18 2.5v4.2h-4.2"/></svg><span data-i="再看一次">Watch again</span></button><button class="soft" type="button" id="dlBtn" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i="下載動畫">Download video</span></button></div><p class="note" id="dlNote"></p><p class="note" data-i="在下面換一個主題，同一個角色馬上演新的一集">Pick another topic below and the same character stars in a new episode</p></div>
  </div></div>
- <div class="ctrl"><button class="pp" type="button" id="ppBtn" aria-label="暫停"></button><div class="bar"><i id="barFill"></i></div><span class="tm" id="tm">0:00 / 0:20</span></div>
- <div class="ctrl2"><div class="topics" id="topicRow" data-ia="換主題" aria-label="換主題"></div><div class="row"><button class="soft" type="button" id="dlVid" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span id="dlVidT"></span></button><button class="soft" type="button" id="backBtn"><span id="backT"></span></button><button class="soft" type="button" id="newBtn"><span data-i>畫新朋友</span></button></div></div>
+ <div class="ctrl"><button class="pp" type="button" id="ppBtn" aria-label="Pause"></button><div class="bar"><i id="barFill"></i></div><span class="tm" id="tm">0:00 / 0:20</span></div>
+ <div class="ctrl2"><div class="topics" id="topicRow" data-ia="換主題" aria-label="Change topic"></div><div class="row"><button class="soft" type="button" id="dlVid" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span id="dlVidT"></span></button><button class="soft" type="button" id="backBtn"><span id="backT"></span></button><button class="soft" type="button" id="newBtn"><span data-i="畫新朋友">Draw a new friend</span></button></div></div>
 </section>
 </div>
 <div id="warm" aria-hidden="true"></div>
 <div id="toast" role="status" hidden></div>
 
-<dialog id="topicDlg" aria-labelledby="tdh"><div class="dlg"><h2 id="tdh" data-i>選一個宣導主題</h2><div class="tgrid" id="tgrid"></div><div class="dlgfoot"><button class="soft" type="button" data-close><span data-i>關閉</span></button></div></div></dialog>
-<dialog id="charDlg" aria-labelledby="cdh"><div class="dlg"><h2 id="cdh" data-i>換一個角色</h2><div class="cgrid" id="cgrid"></div><p class="fine" data-i>角色來自 Kenney 的 CC0 公眾領域素材，不需要授權。</p><div class="dlgfoot"><button class="soft" type="button" data-close><span data-i>關閉</span></button></div></div></dialog>
-<dialog id="setDlg" aria-labelledby="sdh"><div class="dlg"><h2 id="sdh" data-i>設定</h2>
+<dialog id="topicDlg" aria-labelledby="tdh"><div class="dlg"><h2 id="tdh" data-i="選一個宣導主題">Pick a topic</h2><div class="tgrid" id="tgrid"></div><div class="dlgfoot"><button class="soft" type="button" data-close><span data-i="關閉">Close</span></button></div></div></dialog>
+<dialog id="charDlg" aria-labelledby="cdh"><div class="dlg"><h2 id="cdh" data-i="換一個角色">Pick a character</h2><div class="cgrid" id="cgrid"></div><p class="fine" data-i="角色來自 Kenney 的 CC0 公眾領域素材，不需要授權。">Characters are Kenney's CC0 public-domain art: no permission needed.</p><div class="dlgfoot"><button class="soft" type="button" data-close><span data-i="關閉">Close</span></button></div></div></dialog>
+<dialog id="setDlg" aria-labelledby="sdh"><div class="dlg"><h2 id="sdh" data-i="設定">Settings</h2>
  <div class="set">
-  <label class="sel"><span><span data-i>語言</span><small data-i>畫面、字幕和旁白都會換</small></span><select id="langSel2"></select></label>
-  <label class="sel"><span><span data-i>護眼配色</span><small data-i>晚上自動換成暖色、降低藍光比例</small></span><select id="eyeSel"><option value="auto" data-i>自動</option><option value="day" data-i>白天</option><option value="night" data-i>夜間暖光</option></select></label>
-  <label class="sw"><span><span data-i>3010 休息提醒</span><small data-i>用眼 30 分鐘，提醒休息 10 分鐘</small></span><input type="checkbox" id="optRest"></label>
-  <label class="sw"><span><span data-i>旁白語音</span><small id="voiceNote"></small></span><input type="checkbox" id="optVoice"></label>
-  <label class="sw"><span data-i>音樂和音效</span><input type="checkbox" id="optMusic"></label>
-  <label class="sw" id="aiRow" hidden><span><span data-i>AI 看畫</span><small data-i>請 Claude 看塗鴉、挑最像的角色（會用到你的 Claude 用量）</small></span><input type="checkbox" id="optAI"></label>
-  <label class="sw"><span><span data-i>塗完自動播放</span><small data-i>全部塗好就倒數 3 秒開始動畫</small></span><input type="checkbox" id="optAuto"></label>
-  <button class="soft" type="button" id="licBtn"><span data-i>角色授權說明</span></button>
+  <label class="sel"><span><span data-i="語言">Language</span><small data-i="畫面、字幕和旁白都會換">Changes the screen, subtitles and narration</small></span><select id="langSel2"></select></label>
+  <label class="sel"><span><span data-i="護眼配色">Eye-friendly colors</span><small data-i="晚上自動換成暖色、降低藍光比例">Warmer colors with less blue at night</small></span><select id="eyeSel"><option value="auto" data-i="自動">Auto</option><option value="day" data-i="白天">Day</option><option value="night" data-i="夜間暖光">Warm night</option></select></label>
+  <label class="sw"><span><span data-i="3010 休息提醒">30-10 break reminder</span><small data-i="用眼 30 分鐘，提醒休息 10 分鐘">After 30 minutes, a reminder to rest 10</small></span><input type="checkbox" id="optRest"></label>
+  <label class="sw"><span><span data-i="旁白語音">Narration</span><small id="voiceNote"></small></span><input type="checkbox" id="optVoice"></label>
+  <label class="sw"><span data-i="音樂和音效">Music and sounds</span><input type="checkbox" id="optMusic"></label>
+  <label class="sw" id="aiRow" hidden><span><span data-i="AI 看畫">AI looks at the drawing</span><small data-i="請 Claude 看塗鴉、挑最像的角色（會用到你的 Claude 用量）">Claude looks at the doodle and picks the closest character (uses your Claude usage)</small></span><input type="checkbox" id="optAI"></label>
+  <label class="sw"><span><span data-i="塗完自動播放">Auto-play when colored</span><small data-i="全部塗好就倒數 3 秒開始動畫">When everything is colored, the show starts after 3 seconds</small></span><input type="checkbox" id="optAuto"></label>
+  <button class="soft" type="button" id="licBtn"><span data-i="角色授權說明">Character license</span></button>
  </div>
- <p class="fine" data-i>每段宣導動畫 20 秒。下載的影片有字幕和音樂；旁白語音只在這裡播放，不會錄進影片。</p>
- <div class="dlgfoot"><button class="go" type="button" data-close><span data-i>好了</span></button></div>
+ <p class="fine" data-i="每段宣導動畫 20 秒。下載的影片有字幕和音樂；旁白語音只在這裡播放，不會錄進影片。">Each show is 20 seconds. Downloaded videos have subtitles and music; narration plays only here and isn't recorded.</p>
+ <div class="dlgfoot"><button class="go" type="button" data-close><span data-i="好了">OK</span></button></div>
 </div></dialog>
-<dialog id="licDlg" aria-labelledby="ldh"><div class="dlg lic"><h2 id="ldh" data-i>角色授權說明</h2>
- <p data-i>動物頭像：Kenney《Animal Pack Redux》。人物和機器人：Kenney《Toon Characters 1》。</p>
- <p data-i>授權：Creative Commons Zero（CC0 1.0）公眾領域貢獻。可以免費用在個人、教育和商業用途，不用申請授權，也不一定要署名（我們仍然感謝 Kenney）。</p>
- <p><code>kenney.nl ・ creativecommons.org/publicdomain/zero/1.0/</code></p>
- <p data-i>動物的身體、場景、道具、音樂和程式是這個 App 自己畫和寫的，以 Apache-2.0 授權開源。小朋友自己的畫，著作權屬於小朋友。</p>
- <div class="dlgfoot"><button class="go" type="button" data-close><span data-i>好了</span></button></div>
+<dialog id="licDlg" aria-labelledby="ldh"><div class="dlg lic"><h2 id="ldh" data-i="角色授權說明">Character license</h2>
+ <p data-i="動物頭像：Kenney《Animal Pack Redux》。人物和機器人：Kenney《Toon Characters 1》。">Animal heads: Kenney "Animal Pack Redux". People and robot: Kenney "Toon Characters 1".</p>
+ <p data-i="授權：Creative Commons Zero（CC0 1.0）公眾領域貢獻。可以免費用在個人、教育和商業用途，不用申請授權，也不一定要署名（我們仍然感謝 Kenney）。">License: Creative Commons Zero (CC0 1.0) public domain dedication. Free for personal, educational and commercial use, no permission needed, credit optional (we still thank Kenney).</p>
+ <p><code>kenney.nl · creativecommons.org/publicdomain/zero/1.0/</code></p>
+ <p data-i="動物的身體、場景、道具、音樂和程式是這個 App 自己畫和寫的，以 Apache-2.0 授權開源。小朋友自己的畫，著作權屬於小朋友。">Animal bodies, scenes, props, music and code were made for this app and are open source under Apache-2.0. A child's own drawing belongs to the child.</p>
+ <div class="dlgfoot"><button class="go" type="button" data-close><span data-i="好了">OK</span></button></div>
 </div></dialog>
-<dialog id="saveDlg" aria-labelledby="vdh"><div class="dlg prev"><h2 id="vdh" data-i>儲存作品</h2><div id="prevBox"></div><p class="fine" id="prevNote"></p><div class="dlgfoot"><button class="go" type="button" data-close><span data-i>好了</span></button></div></div></dialog>
-<dialog id="restDlg" aria-labelledby="rdh"><div class="dlg rest"><h2 id="rdh" data-i>眼睛休息時間</h2>
+<dialog id="saveDlg" aria-labelledby="vdh"><div class="dlg prev"><h2 id="vdh" data-i="儲存作品">Save your work</h2><div id="prevBox"></div><p class="fine" id="prevNote"></p><div class="dlgfoot"><button class="go" type="button" data-close><span data-i="好了">OK</span></button></div></div></dialog>
+<dialog id="restDlg" aria-labelledby="rdh"><div class="dlg rest"><h2 id="rdh" data-i="眼睛休息時間">Eye break time</h2>
  <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#e3eedc"/><path d="M18 64c12-18 28-26 42-26s30 8 42 26c-12 18-28 26-42 26S30 82 18 64z" fill="#fffdf8" stroke="#4d7c68" stroke-width="4"/><circle cx="60" cy="64" r="14" fill="#4d7c68"/><circle cx="55" cy="59" r="4" fill="#fffdf8"/><path d="M84 30c6-10 16-12 22-8-2 8-10 14-22 8z" fill="#7fb36f"/></svg>
- <p id="restMsg" data-i>已經用眼 30 分鐘了。看看窗外遠方、起來動一動，休息 10 分鐘吧！</p>
+ <p id="restMsg" data-i="已經用眼 30 分鐘了。看看窗外遠方、起來動一動，休息 10 分鐘吧！">You've been looking for 30 minutes. Look far out the window, move around, and rest for 10 minutes!</p>
  <p class="clock" id="restClock" hidden></p>
- <div class="row"><button class="go" type="button" id="restGo"><span data-i>開始休息</span></button><button class="soft" type="button" id="restLater"><span data-i>5 分鐘後再提醒</span></button><button class="soft" type="button" data-close><span data-i>關閉</span></button></div>
- <p class="fine" data-i>國健署建議：用眼 30 分鐘休息 10 分鐘；每天到戶外活動 120 分鐘。</p>
+ <div class="row"><button class="go" type="button" id="restGo"><span data-i="開始休息">Start resting</span></button><button class="soft" type="button" id="restLater"><span data-i="5 分鐘後再提醒">Remind me in 5 min</span></button><button class="soft" type="button" data-close><span data-i="關閉">Close</span></button></div>
+ <p class="fine" data-i="國健署建議：用眼 30 分鐘休息 10 分鐘；每天到戶外活動 120 分鐘。">Taiwan's Health Promotion Administration advises: rest 10 minutes after 30 minutes of close work, and spend 120 minutes outdoors every day.</p>
 </div></dialog>
 
 <script>
@@ -626,11 +626,11 @@ AI 看畫|AI looks at the drawing|AI が絵を見る|AI가 그림 보기|AI xem 
 亮晶晶|Sparkles|キラキラ|반짝반짝|Lấp lánh|Berkilau|วิบวับ|Brillitos
 換個名字|Another name|ほかの名前|다른 이름|Tên khác|Nama lain|ชื่ออื่น|Otro nombre
 叫我{name}好嗎？|How about {name}?|{name}はどう？|{name} 어때?|Gọi là {name} nhé?|Bagaimana kalau {name}?|ชื่อ{name}ดีไหม?|¿Qué tal {name}?`;
-let LANG='zh-TW',TR={};
+let LANG='en',TR={};
 const tr=(s,v)=>{let r=TR[s]??s;if(v)for(const k in v)r=r.split('{'+k+'}').join(v[k]);return r};
 const LF=()=>LANGS.find(l=>l[0]===LANG)||LANGS[0];
 const JOIN=()=>/^(zh|ja)/.test(LANG)?'':' ';
-function guessLang(){const l=(navigator.language||'zh-TW').toLowerCase();for(const[c]of LANGS)if(c!=='zh-TW'&&c!=='en'&&l.startsWith(c.slice(0,2)))return c;return'zh-TW'}
+function guessLang(){const l=(navigator.language||'en').toLowerCase();for(const[c]of LANGS)if(c!=='zh-TW'&&c!=='en'&&l.startsWith(c.slice(0,2)))return c;return'en'}
 function loadTR(){TR={};const k=LANGS.findIndex(l=>l[0]===LANG);if(k<=0)return;for(const row of I18N.split('\n')){const f=row.split('|');if(f.length>k&&f[k])TR[f[0]]=f[k]}}
 function fontFor(){return`"${LF()[2]}",Nunito,Huninn,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif`}
 const FL={Huninn:1};function loadFont(f){if(FL[f])return;FL[f]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l)}
@@ -1269,7 +1269,7 @@ function lineOf(p,k){const T=p.T;if(k===0){const s=tr('嗨！我是{name}！',{n
 function subtitle(c,p,k,lt){const s=lineOf(p,k).sub,max=1120;let fs=44,L=[s];c.font=`${fs}px ${FONT}`;const w0=c.measureText(s).width;
  if(w0>max){const ws=s.split(/\s+/);if(ws.length>2){let best=null;for(let i=1;i<ws.length;i++){const a=ws.slice(0,i).join(' '),b=ws.slice(i).join(' '),m=Math.max(c.measureText(a).width,c.measureText(b).width);if(!best||m<best[0])best=[m,a,b]}L=[best[1],best[2]];fs=Math.min(42,Math.floor(44*max/best[0]))}else fs=Math.max(28,Math.floor(44*max/w0))}
  c.font=`${fs}px ${FONT}`;const lh=fs*1.2,h=lh*L.length+28,w=Math.min(1200,Math.max(...L.map(x=>c.measureText(x).width))+84),y0=SH-18-h;c.globalAlpha=clamp(lt/.25,0,1);c.fillStyle='rgba(38,32,26,.76)';rr2(c,(SW-w)/2,y0,w,h,Math.min(37,h/2));c.fill();c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';L.forEach((x,i)=>c.fillText(x,SW/2,y0+14+lh*(i+.5),max));c.textAlign='left';c.globalAlpha=1}
-function badge(c,p){c.font=`28px ${FONT}`;const s=`${p.T.zh}・${p.name}`,w=c.measureText(s).width+82;c.fillStyle='rgba(255,255,255,.9)';rr2(c,20,18,w,54,27);c.fill();glyph(c,p.T.id,50,45,36);c.fillStyle='#1c2338';c.textBaseline='middle';c.textAlign='left';c.fillText(s,74,46)}
+function badge(c,p){c.font=`28px ${FONT}`;const s=`${p.T.zh}${/^(zh|ja)/.test(LANG)?'・':' · '}${p.name}`,w=c.measureText(s).width+82;c.fillStyle='rgba(255,255,255,.9)';rr2(c,20,18,w,54,27);c.fill();glyph(c,p.T.id,50,45,36);c.fillStyle='#1c2338';c.textBaseline='middle';c.textAlign='left';c.fillText(s,74,46)}
 function drawStage(c,p,t){const k=sceneIdx(t),lt=t-SC[k];c.save();c.setTransform(1,0,0,1,0,0);c.textAlign='left';
  if(k>0&&lt<.45&&!RM){const r=eio(lt/.45)*820;paintScene(c,p,k-1,SC[k]-SC[k-1]-.001);c.save();c.beginPath();c.arc(SW/2,SH/2,r,0,TAU);c.clip();paintScene(c,p,k,lt);c.restore();c.strokeStyle='#fff';c.lineWidth=10;c.beginPath();c.arc(SW/2,SH/2,r,0,TAU);c.stroke()}
  else paintScene(c,p,k,lt);badge(c,p);subtitle(c,p,k,lt);c.restore()}

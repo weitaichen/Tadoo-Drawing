@@ -5,7 +5,7 @@
 Needs: pip install playwright pillow && playwright install chromium, plus ffmpeg on PATH.
 Optional: put the app's open-licensed fonts in tools/fonts/ (Huninn-Regular.ttf, Nunito[wght].ttf,
 KosugiMaru-Regular.ttf, Jua-Regular.ttf, Mali-Regular.ttf from github.com/google/fonts) so the images use
-the same fonts as the live app; without them the browser falls back to system fonts.
+the same fonts every time; without them the page loads the fonts from Google Fonts (needs internet).
 Set CHROME_PATH to use an installed Chrome instead of Playwright's Chromium.
 """
 import asyncio, base64, io, os, pathlib, subprocess, tempfile, urllib.parse
@@ -22,7 +22,7 @@ APP = None   # set in main(): a temporary copy of index.html with the helpers be
 CHROME = os.environ.get('CHROME_PATH')
 FONTS = {'Huninn': 'Huninn-Regular.ttf', 'Nunito': 'Nunito[wght].ttf', 'Kosugi Maru': 'KosugiMaru-Regular.ttf',
          'Jua': 'Jua-Regular.ttf', 'Mali': 'Mali-Regular.ttf'}
-LANGS = [('zh-TW', 'Traditional Chinese'), ('en', 'English'), ('ja', 'Japanese'), ('ko', 'Korean'),
+LANGS = [('en', 'English'), ('zh-TW', 'Traditional Chinese'), ('ja', 'Japanese'), ('ko', 'Korean'),
          ('vi', 'Vietnamese'), ('id', 'Indonesian'), ('th', 'Thai'), ('es', 'Spanish')]
 BG = (232, 238, 226)
 
@@ -51,7 +51,6 @@ window.__tapAll = async (gap) => {            // colour every region with real t
     await new Promise(r => setTimeout(r, gap)) }
 };
 window.__cards = (ids, cols, title) => {          // character sheet in original Kenney colours
-  const en = Object.fromEntries(I18N.split('\n').map(r => r.split('|')).map(f => [f[0], f[1]]));
   const W = 1800, cw = W / cols, chH = 300, rows = Math.ceil(ids.length / cols), c = document.createElement('canvas');
   c.width = W; c.height = rows * chH + 130; const g = c.getContext('2d');
   g.fillStyle = '#fffdf8'; g.fillRect(0, 0, c.width, c.height);
@@ -59,18 +58,17 @@ window.__cards = (ids, cols, title) => {          // character sheet in original
   ids.forEach((id, i) => { const save = CH; __cast(id); const sp = CH, fs = {fills: F.fills, decos: {}};
     const b = sp.bb, k = Math.min((cw - 40) / b.w, (chH - 96) / b.h), x = (i % cols) * cw + cw / 2, y = 120 + Math.floor(i / cols) * chH;
     drawChar(g, sp, fs, {x: x - k * (b.x + b.w / 2), y: y + 8 - k * b.y, s: k, blink: 0, mouth: 'smile'});
-    g.fillStyle = '#2f2b27'; g.font = `26px ${FONT}`; g.fillText(sp.zh, x, y + chH - 52);
-    g.fillStyle = '#7a7166'; g.font = `19px Nunito, ${FONT}`; g.fillText(en[KN[id][0]] || '', x, y + chH - 24) });
+    g.fillStyle = '#2f2b27'; g.font = `26px ${FONT}`; g.fillText(sp.zh, x, y + chH - 40) });
   return c.toDataURL('image/png');
 };
 window.__banner = (ids) => {                      // 1280x640 social preview
   const c = document.createElement('canvas'); c.width = 1280; c.height = 640; const g = c.getContext('2d');
   const gr = g.createLinearGradient(0, 0, 1280, 640); gr.addColorStop(0, '#eef3e6'); gr.addColorStop(1, '#f7efdf'); g.fillStyle = gr; g.fillRect(0, 0, 1280, 640);
   g.globalAlpha = .5; [[1120, 90, 120, '#fbe3b0'], [140, 560, 160, '#dcebd6'], [690, 40, 70, '#f7d9e2'], [1210, 560, 90, '#d6e6f2']].forEach(([x, y, r, col]) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill() }); g.globalAlpha = 1;
-  g.fillStyle = '#2f2b27'; g.font = `112px Huninn, ${FONT}`; g.fillText('塗鴉變身秀', 70, 200);
-  g.font = `600 54px Nunito, sans-serif`; g.fillStyle = '#4d7c68'; g.fillText('Tadoo Drawing', 74, 272);
-  g.font = `30px Huninn, ${FONT}`; g.fillStyle = '#57514a'; g.fillText('畫一畫 → 變身 → 填色 → 20 秒安全宣導動畫', 74, 350);
-  g.font = `600 27px Nunito, sans-serif`; g.fillText('Draw · Transform · Colour · Watch', 74, 400);
+  g.fillStyle = '#2f2b27'; g.font = `700 84px Nunito, sans-serif`; g.fillText('Tadoo Drawing', 70, 196);
+  g.font = `600 50px Nunito, sans-serif`; g.fillStyle = '#4d7c68'; g.fillText('Doodle Magic Show', 74, 268);
+  g.font = `600 30px Nunito, sans-serif`; g.fillStyle = '#57514a'; g.fillText('Draw → Transform → Colour → Watch', 74, 346);
+  g.font = `600 27px Nunito, sans-serif`; g.fillText('A 20-second safety show for kids', 74, 396);
   g.font = `600 22px Nunito, sans-serif`;
   [['8 languages', 'CC0 characters'], ['Eye-friendly palette', 'Runs in the browser']].forEach((row, r) => { let tx = 74;
     row.forEach(t => { const w = g.measureText(t).width + 36; g.fillStyle = '#fffdf8'; g.beginPath(); g.roundRect(tx, 440 + r * 62, w, 48, 24); g.fill(); g.fillStyle = '#2f2b27'; g.fillText(t, tx + 18, 472 + r * 62); tx += w + 14 }) });
@@ -88,10 +86,11 @@ async def route_fonts(ctx):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(route.request.url).query)
         fam = q.get('family', [''])[0].split(':')[0].replace('+', ' ')
         f = FONTS.get(fam)
-        body = ''
-        if f and (FONTDIR / f).exists():
-            body = (f"@font-face{{font-family:'{fam}';src:url('https://fonts.gstatic.com/local/{urllib.parse.quote(f)}')"
-                    f" format('truetype');font-weight:100 900;font-display:block}}")
+        if not (f and (FONTDIR / f).exists()):
+            await route.continue_()   # no local copy: let the page load it from Google Fonts
+            return
+        body = (f"@font-face{{font-family:'{fam}';src:url('https://fonts.gstatic.com/local/{urllib.parse.quote(f)}')"
+                f" format('truetype');font-weight:100 900;font-display:block}}")
         await route.fulfill(status=200, content_type='text/css', body=body, headers={'Access-Control-Allow-Origin': '*'})
 
     async def font(route):
@@ -126,7 +125,7 @@ def img(u):
 
 def font(size, f='Nunito[wght].ttf'):
     p = FONTDIR / f
-    return ImageFont.truetype(str(p), size) if p.exists() else ImageFont.load_default()
+    return ImageFont.truetype(str(p), size) if p.exists() else ImageFont.load_default(size)
 
 
 def grid(images, cols, w, labels=None, pad=24, label_h=0):
@@ -190,7 +189,7 @@ async def main():
         # 3. character sheet, scenes and languages
         ctx, pg = await open_app(b, viewport={'width': 1280, 'height': 800})
         ids = await pg.evaluate('__ids()')
-        img(await pg.evaluate('([ids,t])=>__cards(ids,9,t)', [ids, '35 個免授權角色 · 35 CC0 characters'])).save(OUT / 'characters.png', optimize=True)
+        img(await pg.evaluate('([ids,t])=>__cards(ids,9,t)', [ids, '35 free-to-use characters (CC0)'])).save(OUT / 'characters.png', optimize=True)
         img(await pg.evaluate('(ids)=>__banner(ids)', ['rabbit', 'panda', 'girl', 'robot'])).save(OUT / 'social-preview.png', optimize=True)
         cast = [('traffic', 'girl', 8.5), ('wash', 'rabbit', 9), ('teeth', 'kid', 9), ('stranger', 'panda', 9.9),
                 ('net', 'robot', 9.5), ('eye', 'owl', 9), ('body', 'bear', 14.1), ('water', 'penguin', 13)]
