@@ -1,0 +1,17 @@
+tests/shots/
+tools/src/
+tools/out/
+tools/fonts/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+
+# Source archives (not part of the app)
+*.zip
+*.bundle
