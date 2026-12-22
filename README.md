@@ -1,7 +1,7 @@
 # Tadoo Drawing · Doodle Magic Show
 
 <p align="center">
-  <a href="media/intro.mp4"><img src="media/intro.webp" width="840" alt="A doodle becomes a cute character, gets coloured in, then stars in a traffic-safety show"></a><br>
+  <a href="https://cdn.jsdelivr.net/gh/weitaichen/Tadoo-Drawing@main/media/intro.mp4"><img src="media/intro.webp" width="840" alt="A doodle becomes a cute character, gets coloured in, then stars in a traffic-safety show"></a><br>
   <sub>Everything on screen comes from the app. Click for the full video.</sub>
 </p>
 
