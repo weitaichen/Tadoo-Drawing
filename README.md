@@ -1,7 +1,8 @@
 # Tadoo Drawing · Doodle Magic Show
 
 <p align="center">
-  <img src="media/demo.gif" width="640" alt="A doodle of a bunny turns into a cute character, gets coloured in, then stars in a 20-second traffic-safety show">
+  <a href="media/intro.mp4"><img src="media/intro.webp" width="840" alt="A doodle becomes a cute character, gets coloured in, then stars in a traffic-safety show"></a><br>
+  <sub>Everything on screen comes from the app. Click for the full video.</sub>
 </p>
 
 A web app for young children. A child draws anything, the drawing turns into a cute character, the child colours it in, and the character then stars in a 20-second animated safety lesson. The whole app is one HTML file that runs in the browser.
